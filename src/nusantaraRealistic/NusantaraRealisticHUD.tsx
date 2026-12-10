@@ -33,8 +33,10 @@ import {
   CloudSun,
   MessageCircle,
   ShoppingBag,
-  Coins
+  Coins,
+  FolderOpen
 } from 'lucide-react';
+import { OfflineIndicator, PWAInstallButton } from '../components/PWAInstallButton';
 import {
   IslandZoneId,
   RealisticBiomeId,
@@ -91,6 +93,7 @@ interface NusantaraRealisticHUDProps {
   onSwitchToVRTour: () => void;
   onOpenGallery: () => void;
   onOpenVRTech: () => void;
+  onOpenLocalAssets: () => void;
   onOpenLoadingScreen?: () => void;
   villageDialogue: VillageDialogueState | null;
   onCloseVillageDialogue: () => void;
@@ -154,6 +157,7 @@ export const NusantaraRealisticHUD: React.FC<NusantaraRealisticHUDProps> = ({
   onSwitchToVRTour,
   onOpenGallery,
   onOpenVRTech,
+  onOpenLocalAssets,
   onOpenLoadingScreen,
   villageDialogue,
   onCloseVillageDialogue,
@@ -505,7 +509,7 @@ export const NusantaraRealisticHUD: React.FC<NusantaraRealisticHUDProps> = ({
                 ) : (
                   <>
                     <CloudOff className="w-3 h-3 text-slate-400" />
-                    <span className="text-slate-400">Mode Tamu Lokal</span>
+                    <span className="text-slate-400">Mode Offline Lokal</span>
                   </>
                 )}
               </div>
@@ -514,14 +518,15 @@ export const NusantaraRealisticHUD: React.FC<NusantaraRealisticHUDProps> = ({
             {!isCloudConnected && (
               <button
                 onClick={onOpenLoginModal}
-                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-bold cursor-pointer"
+                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[11px] font-semibold cursor-pointer"
+                title="Opsional: Hubungkan ke akun Cloud"
               >
                 <LogIn className="w-3 h-3" />
-                <span>Masuk</span>
+                <span>Sinkron Cloud</span>
               </button>
             )}
 
-            {isAuthenticated && (
+            {isCloudConnected && isAuthenticated && (
               <button
                 onClick={onLogout}
                 className="flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-600/80 border border-slate-700 text-slate-200 hover:text-white text-[11px] font-semibold cursor-pointer transition-colors"
@@ -531,6 +536,8 @@ export const NusantaraRealisticHUD: React.FC<NusantaraRealisticHUDProps> = ({
               </button>
             )}
           </div>
+
+          <OfflineIndicator />
 
           <div className="flex flex-wrap items-center justify-end gap-1.5 max-w-md">
             <button
@@ -623,6 +630,16 @@ export const NusantaraRealisticHUD: React.FC<NusantaraRealisticHUDProps> = ({
                 <span>Layar Muat</span>
               </button>
             )}
+
+            <button
+              onClick={onOpenLocalAssets}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/88 border border-amber-400/35 hover:bg-slate-800 text-xs font-medium text-amber-200 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <FolderOpen className="w-3.5 h-3.5 text-amber-300" />
+              <span>Aset 3D Lokal</span>
+            </button>
+
+            <PWAInstallButton />
           </div>
 
           {/* Real Natural Earth Archipelago Mini-Map */}

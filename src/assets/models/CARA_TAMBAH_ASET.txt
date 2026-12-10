@@ -1,0 +1,31 @@
+Taruh file model 3D (.glb atau .gltf) Anda di dalam folder ini agar otomatis dibundel ke aplikasi utama dan aktif secara offline.
+
+1. Folder satwa: src/assets/models/wildlife/
+   Nama file yang dikenali otomatis:
+   - orangutan.glb
+   - sumatran_tiger.glb (atau harimau.glb)
+   - gajah_sumatera.glb (atau gajah.glb)
+   - bekantan.glb
+   - jalak_bali.glb
+   - elang_jawa.glb
+   - banteng_jawa.glb (atau banteng.glb)
+   - anoa.glb
+   - kakatua_maluku.glb (atau kakatua.glb)
+   - kasuari.glb
+   - cenderawasih.glb
+   - rangkong.glb (atau enggang.glb)
+   - rusa_timor.glb (atau rusa.glb)
+   - komodo.glb
+
+2. Folder bangunan & landmark: src/assets/models/buildings/
+   Nama file yang dikenali otomatis:
+   - candi_bentar.glb (atau lempuyang.glb)
+   - rumah_bolon.glb (atau bolon.glb)
+   - candi_borobudur.glb (atau borobudur.glb)
+   - rumah_panjang.glb (atau betang.glb)
+   - rumah_tongkonan.glb (atau tongkonan.glb)
+   - honai_papua.glb (atau honai.glb)
+   - rumah_desa.glb
+   - warung_desa.glb (atau warung.glb)
+
+Catatan: Jika folder ini kosong untuk suatu slot, game otomatis menampilkan model 3D bawaan tanpa error.

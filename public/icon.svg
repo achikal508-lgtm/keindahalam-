@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="55%" stop-color="#06202a" />
+      <stop offset="100%" stop-color="#052e2b" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#gold)" stroke-width="10" stroke-opacity="0.85" />
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#34d399" stroke-width="3" stroke-opacity="0.45" />
+  <path d="M108 308 Q182 246 256 292 T404 282 L404 358 Q330 392 256 392 Q182 392 108 358 Z" fill="url(#emerald)" fill-opacity="0.9" />
+  <path d="M150 284 L212 206 L262 260 L318 188 L374 274 Z" fill="#064e3b" fill-opacity="0.85" />
+  <polygon points="256,104 284,228 408,256 284,284 256,408 228,284 104,256 228,228" fill="url(#gold)" fill-opacity="0.92" />
+  <circle cx="256" cy="256" r="24" fill="#020617" stroke="#fde68a" stroke-width="6" />
+</svg>

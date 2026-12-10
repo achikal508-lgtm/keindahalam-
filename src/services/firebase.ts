@@ -121,8 +121,7 @@ export async function testConnection(): Promise<boolean> {
     return false;
   }
 }
-// Run connection check in background
-testConnection().catch(() => {});
+// Connection test available on demand without triggering background requests during offline play
 
 // ==========================================
 // Authentication Functions (Register, Login, Logout)

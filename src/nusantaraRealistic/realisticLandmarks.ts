@@ -16,6 +16,7 @@ import {
   RealisticRelicState,
   getDestinationById
 } from './types';
+import { attachLocalBuildingWithFallback } from './localModelAssets';
 
 export interface WorldPickableFruit {
   id: string;
@@ -820,12 +821,13 @@ function createCandiBentarGateway(
     metalness: 0.82
   });
 
+  const archGroup = new THREE.Group();
   for (let s = 0; s < 3; s++) {
     const step = new THREE.Mesh(new THREE.BoxGeometry(10.5 - s * 1.1, 0.38, 5.2 - s * 0.8), stoneMat);
     step.position.y = 0.18 + s * 0.36;
     step.receiveShadow = true;
     step.castShadow = true;
-    group.add(step);
+    archGroup.add(step);
   }
 
   for (const side of [-1, 1]) {
@@ -860,8 +862,10 @@ function createCandiBentarGateway(
     tip.rotation.y = Math.PI / 4;
     tower.add(tip);
 
-    group.add(tower);
+    archGroup.add(tower);
   }
+
+  group.add(attachLocalBuildingWithFallback('candi_bentar', archGroup));
 
   const portalGlow = new THREE.Mesh(
     new THREE.PlaneGeometry(3.1, 7.6),
@@ -953,7 +957,7 @@ function createRumahBolon(barkTex: THREE.Texture, rattanTex: THREE.Texture): THR
     seg.castShadow = true;
     g.add(seg);
   }
-  return g;
+  return attachLocalBuildingWithFallback('rumah_bolon', g);
 }
 
 /**
@@ -1030,7 +1034,7 @@ function createBorobudurMonument(candiMap: THREE.Texture, candiBump: THREE.Textu
   mainSpire.position.y = 10.2;
   g.add(mainBase, mainDome, mainSpire);
 
-  return g;
+  return attachLocalBuildingWithFallback('candi_borobudur', g);
 }
 
 /**
@@ -1073,7 +1077,7 @@ function createRumahPanjang(barkTex: THREE.Texture, rattanTex: THREE.Texture): T
   ladder.position.set(0, 1.35, 3.6);
   g.add(ladder);
 
-  return g;
+  return attachLocalBuildingWithFallback('rumah_panjang', g);
 }
 
 /**
@@ -1121,7 +1125,7 @@ function createRumahTongkonan(barkTex: THREE.Texture, rattanTex: THREE.Texture):
     seg.castShadow = true;
     g.add(seg);
   }
-  return g;
+  return attachLocalBuildingWithFallback('rumah_tongkonan', g);
 }
 
 /**
@@ -1152,7 +1156,7 @@ function createPapuaHonaiHut(barkTex: THREE.Texture): THREE.Group {
   );
   doorHole.position.set(0, 0.48, 1.62);
   g.add(doorHole);
-  return g;
+  return attachLocalBuildingWithFallback('honai_papua', g);
 }
 
 function createHarborPier(

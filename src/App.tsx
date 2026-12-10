@@ -88,8 +88,8 @@ export default function App() {
   const [vfxSettings, setVfxSettings] = useState<VFXSettings>(DEFAULT_VFX_SETTINGS);
   const [isAppLoading, setIsAppLoading] = useState<boolean>(true);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [isGuestSession, setIsGuestSession] = useState<boolean>(false);
-  const [isNusantaraLoginOpen, setIsNusantaraLoginOpen] = useState<boolean>(true);
+  const [isGuestSession, setIsGuestSession] = useState<boolean>(true);
+  const [isNusantaraLoginOpen, setIsNusantaraLoginOpen] = useState<boolean>(false);
   const [showWelcomeIntro, setShowWelcomeIntro] = useState<boolean>(false);
 
   // Tourism Missions State (initialized from localStorage with cloud sync)

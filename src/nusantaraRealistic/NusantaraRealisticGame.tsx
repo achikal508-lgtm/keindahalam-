@@ -20,6 +20,7 @@ import {
 } from './NusantaraRealisticCanvas';
 import { NusantaraRealisticHUD } from './NusantaraRealisticHUD';
 import { JourneyMapModal } from './JourneyMapModal';
+import { LocalAssetsModal } from './LocalAssetsModal';
 import { GameConceptModal } from '../nusantaraCraft/GameConceptModal';
 import { VRARTechnicalModal } from '../nusantaraCraft/VRARTechnicalModal';
 import {
@@ -147,6 +148,7 @@ export const NusantaraRealisticGame: React.FC<NusantaraRealisticGameProps> = ({
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [isVRTechOpen, setIsVRTechOpen] = useState(false);
   const [isJourneyMapOpen, setIsJourneyMapOpen] = useState(false);
+  const [isLocalAssetsOpen, setIsLocalAssetsOpen] = useState(false);
   const [villageDialogue, setVillageDialogue] = useState<VillageDialogueState | null>(null);
 
   // Firebase Cloud Player State (`players/{userId}`)
@@ -251,7 +253,7 @@ export const NusantaraRealisticGame: React.FC<NusantaraRealisticGameProps> = ({
         }
       );
     } else if (isGuestSession) {
-      const localGuest = loadLocalPlayerBackup('guest_local', 'Tamu Nusantara');
+      const localGuest = loadLocalPlayerBackup('guest_local', 'Penjelajah Nusantara');
       playerDocRef.current = localGuest;
       setPlayerDoc(localGuest);
       if (lastRestoredSessionKeyRef.current !== sessionKey) {
@@ -471,6 +473,7 @@ export const NusantaraRealisticGame: React.FC<NusantaraRealisticGameProps> = ({
         onSwitchToVRTour={onSwitchToVRTour}
         onOpenGallery={() => setIsGalleryOpen(true)}
         onOpenVRTech={() => setIsVRTechOpen(true)}
+        onOpenLocalAssets={() => setIsLocalAssetsOpen(true)}
         onOpenLoadingScreen={onOpenLoadingScreen}
         villageDialogue={villageDialogue}
         onCloseVillageDialogue={() => setVillageDialogue(null)}
@@ -509,6 +512,11 @@ export const NusantaraRealisticGame: React.FC<NusantaraRealisticGameProps> = ({
       <VRARTechnicalModal
         isOpen={isVRTechOpen}
         onClose={() => setIsVRTechOpen(false)}
+      />
+
+      <LocalAssetsModal
+        isOpen={isLocalAssetsOpen}
+        onClose={() => setIsLocalAssetsOpen(false)}
       />
     </div>
   );

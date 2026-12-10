@@ -5,6 +5,7 @@ import {
   getLocationLocalHeightAt,
   getWalkableSurfaceHeightAt
 } from './realisticTerrain';
+import { attachLocalBuildingWithFallback } from './localModelAssets';
 
 export type HouseArchitectureStyle = 'bali' | 'jawa' | 'panggung' | 'savana';
 export type VillagerHeadwearStyle = 'udeng' | 'caping' | 'blangkon' | 'selendang' | 'ikat_adat';
@@ -1644,12 +1645,15 @@ export function createLocationVillageSystem(
     const gy = getLocationLocalHeightAt(locId, hSpec.lx, hSpec.lz);
     if (gy < WATER_LEVEL_Y + 0.35) return;
 
-    const houseMesh = createRumahDesaMesh(
-      hSpec.style,
-      textures.barkMap,
-      textures.rattanMap,
-      sharedNightWindows,
-      sharedLanternBulbs
+    const houseMesh = attachLocalBuildingWithFallback(
+      'rumah_desa',
+      createRumahDesaMesh(
+        hSpec.style,
+        textures.barkMap,
+        textures.rattanMap,
+        sharedNightWindows,
+        sharedLanternBulbs
+      )
     );
     houseMesh.position.set(originX + hSpec.lx, gy, originZ + hSpec.lz);
     houseMesh.rotation.y = hSpec.rotY;
@@ -1673,11 +1677,14 @@ export function createLocationVillageSystem(
     const gy = getLocationLocalHeightAt(locId, wSpec.lx, wSpec.lz);
     if (gy < WATER_LEVEL_Y + 0.35) return;
 
-    const stallMesh = createWarungDesaMesh(
-      wSpec.awningColor,
-      textures.barkMap,
-      textures.rattanMap,
-      sharedLanternBulbs
+    const stallMesh = attachLocalBuildingWithFallback(
+      'warung_desa',
+      createWarungDesaMesh(
+        wSpec.awningColor,
+        textures.barkMap,
+        textures.rattanMap,
+        sharedLanternBulbs
+      )
     );
     stallMesh.position.set(originX + wSpec.lx, gy, originZ + wSpec.lz);
     stallMesh.rotation.y = wSpec.rotY;

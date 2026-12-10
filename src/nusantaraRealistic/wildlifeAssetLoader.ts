@@ -1,7 +1,9 @@
 import * as THREE from 'three';
-import { GLTFLoader, GLTF } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import {
+  loadCachedOfflineGlb,
+  resolveLocalWildlifeUrl
+} from './localModelAssets';
 
 export type WildlifeSpeciesId =
   | 'orangutan'
@@ -135,27 +137,6 @@ export interface WildlifeModelHandle {
   activeState: WildlifeAnimState;
 }
 
-const glbCache = new Map<string, Promise<GLTF>>();
-let sharedGltfLoader: GLTFLoader | null = null;
-
-function getSharedGltfLoader(): GLTFLoader {
-  if (sharedGltfLoader) return sharedGltfLoader;
-  const loader = new GLTFLoader();
-  const draco = new DRACOLoader();
-  draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
-  loader.setDRACOLoader(draco);
-  sharedGltfLoader = loader;
-  return loader;
-}
-
-function loadCachedGlb(url: string): Promise<GLTF> {
-  const cached = glbCache.get(url);
-  if (cached) return cached;
-  const loader = getSharedGltfLoader();
-  const promise = loader.loadAsync(url);
-  glbCache.set(url, promise);
-  return promise;
-}
 
 function findMatchingClip(
   clips: THREE.AnimationClip[],
@@ -190,7 +171,11 @@ export function loadWildlifeAssetWithFallback(
   container.add(proceduralFallback);
 
   const config = WILDLIFE_GLB_ASSETS[species];
-  const assetUrl = overrideUrl !== undefined ? overrideUrl : config.url;
+  const bundledLocalUrl = resolveLocalWildlifeUrl(species);
+  const assetUrl =
+    overrideUrl !== undefined
+      ? overrideUrl
+      : config.url || bundledLocalUrl;
 
   const handle: WildlifeModelHandle = {
     container,
@@ -204,7 +189,7 @@ export function loadWildlifeAssetWithFallback(
     return handle;
   }
 
-  void loadCachedGlb(assetUrl)
+  void loadCachedOfflineGlb(assetUrl)
     .then((gltf) => {
       const clonedRoot = SkeletonUtils.clone(gltf.scene) as THREE.Group;
 
