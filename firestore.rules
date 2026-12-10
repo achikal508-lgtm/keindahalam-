@@ -1,0 +1,139 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Connection testing doc
+    match /test/connection {
+      allow read: if true;
+    }
+
+    // Player Adventure Progress Document (players/{userId})
+    function isValidPlayerProgress(data) {
+      return data.keys().hasAll(['username', 'score', 'collectedItems', 'completedMissions', 'lastPosition'])
+        && data.keys().hasOnly(['username', 'score', 'collectedItems', 'completedMissions', 'lastPosition', 'updatedAt'])
+        && data.username is string
+        && data.username.size() >= 1
+        && data.username.size() <= 64
+        && data.score is number
+        && data.score >= 0
+        && data.score <= 1000000
+        && data.collectedItems is list
+        && data.collectedItems.size() <= 50
+        && (data.collectedItems.size() == 0 || (data.collectedItems[0] is string && data.collectedItems[0].size() <= 128))
+        && data.completedMissions is list
+        && data.completedMissions.size() <= 40
+        && (data.completedMissions.size() == 0 || (data.completedMissions[0] is string && data.completedMissions[0].size() <= 128))
+        && data.lastPosition is map
+        && data.lastPosition.keys().hasAll(['x', 'y', 'z'])
+        && data.lastPosition.keys().hasOnly(['x', 'y', 'z'])
+        && data.lastPosition.x is number
+        && data.lastPosition.y is number
+        && data.lastPosition.z is number
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
+    }
+
+    match /players/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidPlayerProgress(incoming());
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidPlayerProgress(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username', 'score', 'collectedItems', 'completedMissions', 'lastPosition', 'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    // User Profile Document (PII strictly restricted to owner)
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && incoming().userId == request.auth.uid
+        && incoming().displayName is string
+        && incoming().displayName.size() >= 1
+        && incoming().displayName.size() <= 80;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && (!('userId' in incoming()) || incoming().userId == existing().userId);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // Conservation Pledges subcollection
+      match /pledges/{pledgeId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId) && isValidId(pledgeId);
+      }
+
+      // Expedition Photos subcollection
+      match /photos/{photoId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId) && isValidId(photoId);
+      }
+
+      // Tourism Missions & Quests subcollection
+      match /missions/{missionId} {
+        allow get, list: if isOwner(userId);
+        allow create, update, delete: if isOwner(userId) && isValidId(missionId);
+      }
+    }
+
+    // Roblox Characters Collection (Admin / Authenticated Managed)
+    match /roblox_characters/{characterId} {
+      allow get, list: if true;
+
+      allow create: if isSignedIn()
+        && isValidId(characterId)
+        && incoming().name is string
+        && incoming().name.size() > 0
+        && incoming().name.size() <= 80;
+
+      allow update: if isSignedIn()
+        && isValidId(characterId)
+        && incoming().name is string
+        && incoming().name.size() > 0
+        && incoming().name.size() <= 80;
+
+      allow delete: if isSignedIn() && isValidId(characterId);
+    }
+
+    // Audit Log / History Collection
+    match /character_history/{historyId} {
+      allow get, list: if true;
+
+      allow create: if isSignedIn()
+        && isValidId(historyId)
+        && incoming().characterId is string
+        && incoming().characterId.size() <= 128
+        && incoming().action is string
+        && incoming().action.size() <= 64;
+
+      allow update, delete: if false;
+    }
+  }
+}

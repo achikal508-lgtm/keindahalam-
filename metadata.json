@@ -1,0 +1,6 @@
+{
+  "name": "Raja Ampat 360° VR Experience",
+  "description": "Pengalaman Virtual Reality 360° interaktif sinematik beresolusi tinggi menjelajahi keindahan karst Pianemo, terumbu karang kelas dunia, pari manta, dan konservasi bahari Raja Ampat, Papua Barat Daya.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

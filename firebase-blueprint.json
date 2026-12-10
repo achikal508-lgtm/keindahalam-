@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Unique user ID matching auth.uid" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "User email address" },
+        "photoURL": { "type": "string", "description": "User avatar URL" },
+        "role": { "type": "string", "description": "User role (admin or user)" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "description": "Last update timestamp" }
+      },
+      "required": ["userId", "displayName"]
+    },
+    "RobloxCharacter": {
+      "title": "RobloxCharacter",
+      "description": "Roblox 3D Character customizer entity for Admin Panel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique character ID" },
+        "name": { "type": "string", "description": "Character Name" },
+        "creatorId": { "type": "string", "description": "Creator User ID" },
+        "creatorName": { "type": "string", "description": "Creator display name" },
+        "lastModifiedBy": { "type": "string", "description": "User ID of last modifier" },
+        "lastModifiedAt": { "type": "string", "description": "ISO timestamp" },
+        "status": { "type": "string", "description": "Status (draft/published)" },
+        "bodyType": { "type": "string", "description": "Body archetype (R15, R6, Blocky)" },
+        "face": { "type": "object", "description": "Facial features, eyes, mouth, expression" },
+        "hair": { "type": "object", "description": "Hair item, color, style" },
+        "head": { "type": "object", "description": "Head accessory and hat" },
+        "bodyColors": { "type": "object", "description": "Colors per limb" },
+        "clothing": { "type": "object", "description": "Shirt, pants, shoes, gear" },
+        "accessories": { "type": "array", "description": "Equipped accessories list" },
+        "proportions": { "type": "object", "description": "Scale and body proportion numbers" },
+        "animation": { "type": "object", "description": "Pose and emote state" }
+      },
+      "required": ["name", "creatorId"]
+    },
+    "CharacterHistory": {
+      "title": "CharacterHistory",
+      "description": "Audit log history of changes made to Roblox characters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "History log ID" },
+        "characterId": { "type": "string", "description": "Target character ID" },
+        "characterName": { "type": "string", "description": "Target character name" },
+        "changedBy": { "type": "string", "description": "Admin UID" },
+        "changedByEmail": { "type": "string", "description": "Admin email" },
+        "action": { "type": "string", "description": "Action performed (update, create, reset)" },
+        "changeSummary": { "type": "string", "description": "Human readable change summary" },
+        "timestamp": { "type": "string", "description": "ISO timestamp" }
+      },
+      "required": ["characterId", "changedBy", "action", "timestamp"]
+    },
+    "TourismMission": {
+      "title": "TourismMission",
+      "description": "Eco-tourism quest and conservation mission record for user",
+      "type": "object",
+      "properties": {
+        "missionId": { "type": "string", "description": "Unique mission identifier" },
+        "userId": { "type": "string", "description": "Player UID" },
+        "title": { "type": "string", "description": "Mission title" },
+        "category": { "type": "string", "description": "Category (exploration, photography, conservation)" },
+        "xpReward": { "type": "number", "description": "Eco-XP reward points" },
+        "isCompleted": { "type": "boolean", "description": "Whether mission is achieved" },
+        "progress": { "type": "number", "description": "Current progress percentage (0-100)" },
+        "completedAt": { "type": "string", "description": "ISO completion timestamp" }
+      },
+      "required": ["missionId", "userId", "isCompleted"]
+    },
+    "PlayerProgress": {
+      "title": "PlayerProgress",
+      "description": "Real-time 3D Nusantara adventure player progress, score, collected items, missions, and last coordinates",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "Player display username", "maxLength": 64 },
+        "score": { "type": "number", "description": "Total exploration score points" },
+        "collectedItems": { "type": "array", "description": "Collected relics and tropical fruits IDs" },
+        "completedMissions": { "type": "array", "description": "Completed mission IDs" },
+        "lastPosition": { "type": "object", "description": "Last saved 3D world coordinates {x, y, z}" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last save" }
+      },
+      "required": ["username", "score", "collectedItems", "completedMissions", "lastPosition"]
+    }
+  },
+  "firestore": {
+    "/players/{userId}": {
+      "schema": "PlayerProgress",
+      "description": "Player adventure progress, score, collected items, completed missions, and coordinates"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/users/{userId}/missions/{missionId}": {
+      "schema": "TourismMission",
+      "description": "Player tourism missions, quests, and eco-achievement logs"
+    },
+    "/roblox_characters/{characterId}": {
+      "schema": "RobloxCharacter",
+      "description": "Customizable Roblox 3D characters managed by Admin"
+    },
+    "/character_history/{historyId}": {
+      "schema": "CharacterHistory",
+      "description": "Audit trail of character modifications"
+    }
+  }
+}
