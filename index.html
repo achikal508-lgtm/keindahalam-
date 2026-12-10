@@ -13,9 +13,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+  <body class="bg-slate-950 text-slate-100 antialiased min-h-screen" style="background-color:#020617;color:#f1f5f9;">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount === 0) {
+            root.innerHTML =
+              '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,sans-serif;background:#020617;color:#e2e8f0;text-align:center;">' +
+              '<div style="max-width:460px;background:#0f172a;border:1px solid rgba(251,191,36,0.35);border-radius:16px;padding:24px;">' +
+              '<h2 style="margin:0 0 10px;font-size:18px;color:#fcd34d;">Aplikasi Belum Ter-Build di Server Ini</h2>' +
+              '<p style="margin:0;font-size:13px;line-height:1.6;color:#cbd5e1;">Jika Anda membuka dari GitHub Pages, ubah <b>Settings &rarr; Pages &rarr; Source</b> dari <i>Deploy from a branch</i> menjadi <b>GitHub Actions</b> agar folder hasil build (<code>dist</code>) ditayangkan dengan benar.</p>' +
+              '</div></div>';
+          }
+        }, 6000);
+      });
+    </script>
   </body>
 </html>
 
